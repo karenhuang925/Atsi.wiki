@@ -12,7 +12,7 @@ Shopping Cart
 * Edit product quantity in the cart
 * Delete everything in the cart (clear cart)
 
-Bonus: Messaging
-Bonus: Search
-Bonus: Categories
+Bonus: Messaging\
+Bonus: Search\
+Bonus: Categories\
 Bonus: Favorites
