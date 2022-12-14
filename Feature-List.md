@@ -8,7 +8,7 @@ Product Listings
 
 Shopping Cart
 * Get cart details 
-* Create a new shopping cart
+* Create a new shopping cart (add products to the cart)
 * Edit product quantity in the cart
 * Delete everything in the cart (clear cart)
 
