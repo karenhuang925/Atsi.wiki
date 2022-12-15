@@ -514,10 +514,106 @@ Creates and returns a new product.
   - Body:
 
     ```json
+{
+    "message": "Validation Error",
+    "statusCode": 400,
+    "errors": {
+       "preview_image": "Image is required",
+       "title": "title is required",
+       "price": "price is required",
+       "Inventory": "Inventory is required",
+       "desc": "Description is required",
+       "shipping_fee": "Shipping fee is required",
+       "delivery_days": "Delivery-days is required",
+    }
+}
+    ```
+
+### Edit a Product
+
+Updates and returns an existing product.
+
+- Require Authentication: true
+- Require proper authorization: Product must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/carts/:
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "preview_image": "url",
+        "title": "Big Letter Necklace by CaitlynMinimalist",
+        "price": 22.05,
+        "original_price": 31.50,
+        "Inventory": 20,
+        "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
+        "shipping_fee": 0,
+        "delivery_days": 5,
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 2,
+        "user_id": 2,
+        "preview_image": "url",
+        "title": "Big Letter Necklace by CaitlynMinimalist",
+        "price": 22.05,
+        "original_price": 31.50,
+        "Inventory": 20,
+        "sold_num": 0,
+        "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
+        "shipping_fee": 0,
+        "delivery_days": 5,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "Images": [
+            {
+                "id": 1,
+                "URL": "url",
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36"
+            }
+        ],
+        "Category": {
+            "id": 1,
+            "name": 2,
+            "preview_image": "image"
+        }
+        "Vendor": {
+            "id": 2,
+            "shop_name": "CaitlynMinimalist",
+            "first_name": "John",
+            "last_name": "Smith",
+            "preview_image": "url"
+        }
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
     {
         "message": "Validation Error",
         "statusCode": 400,
-        "errors": {
+        "errors": 
+        {
            "preview_image": "Image is required",
            "title": "title is required",
            "price": "price is required",
@@ -527,6 +623,152 @@ Creates and returns a new product.
            "delivery_days": "Delivery-days is required",
         }
     }
+    ```
+
+- Error response: Couldn't find a prodcut with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "message": "Product couldn't be found",
+        "statusCode": 404
+    }
+    ```
+
+### Delete a Product
+
+Deletes an existing product.
+
+- Require Authentication: true
+- Require proper authorization: Product must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/products/:productId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "message": "Successfully deleted",
+        "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Product with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "message": "Product couldn't be found",
+        "statusCode": 404
+    }
+    ```
+
+
+<a name="Feature2"/>
+
+## FEATURE 1: SHOPPING CART FEATURE
+
+### Get details of the session shopping cart
+
+Returns all the products in the current shopping cart
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/carts
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+            "id": 1
+            "session_id": 1
+            "Products": [
+                        {
+                        "preview_image": "url",
+                        "title": "Big Letter Nectlace by CaitlynMinimalist",
+                        "price": 22.05,
+                        "original_price": 31.50,
+                        "sold_num": 2,
+                        "delivery_days": 2
+                        "quantity": 2,
+                        "Vendor": {
+                             "id": 2,
+                             "shop_name": "Caitlyn Minimalist",
+                             "preview_image": "url",
+                        }
+                  }
+             ]
+    }
+    ```
+
+
+### Create a cart session
+
+Creates and returns a new shopping cart session.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/carts
+  - Headers:
+    - Content-Type: application/json
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 2,
+        "customer_id": 2,
+        "amount": 0
+    }
+    ```
+
+- Error Response: Shopping session exists with current user
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+{
+    "message": "Cart session already exists",
+    "statusCode": 403,
+    "errors": {
+        "customer_id": "This customer's cart session already exists"
+    }
+}
     ```
 
 ### Edit a Product
