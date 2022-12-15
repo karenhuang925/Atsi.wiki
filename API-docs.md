@@ -275,7 +275,6 @@ Returns all the products
                  "title": "Big Letter Nectlace by CaitlynMinimalist",
                  "price": 22.05,
                  "original_price": 31.50,
-                 "discount": 30%,
                  "sold_num": 2,
                  "Vendor": {
                      "id": 2,
@@ -314,7 +313,6 @@ Returns all the products belonging to the category.
                  "title": "Big Letter Necklace by CaitlynMinimalist",
                  "price": 22.05,
                  "original_price": 31.50,
-                 "discount": 30%,
                  "sold_num": 2,
                  "shipping_fee": 0,
                  "delivery_days": 5,
@@ -358,7 +356,6 @@ Returns all the products belonging to the same vendor
                  "title": "Big Letter Necklace by CaitlynMinimalist",
                  "price": 22.05,
                  "original_price": 31.50,
-                 "discount": 30%,
                  "sold_num": 2,
                  "shipping_fee": 0,
                  "delivery_days": 5,
@@ -395,7 +392,6 @@ Returns the details of a product specified by its id.
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
-        "discount": 30%,
         "Inventory": 20,
         "sold_num": 2,
         "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
@@ -481,7 +477,6 @@ Creates and returns a new product.
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
-        "discount": 30%,
         "Inventory": 20,
         "sold_num": 0,
         "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
@@ -577,7 +572,6 @@ Updates and returns an existing product.
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
-        "discount": 30%,
         "Inventory": 20,
         "sold_num": 0,
         "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
@@ -619,7 +613,8 @@ Updates and returns an existing product.
     {
         "message": "Validation Error",
         "statusCode": 400,
-        "errors": {
+        "errors": 
+        {
            "preview_image": "Image is required",
            "title": "title is required",
            "price": "price is required",
