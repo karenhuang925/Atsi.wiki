@@ -271,7 +271,7 @@ Returns all the products
         "Products": [
             {
                  "id": 2,
-                 "preview_image": "url,
+                 "preview_image": "url",
                  "title": "Big Letter Nectlace by CaitlynMinimalist",
                  "price": 22.05,
                  "original_price": 31.50,
@@ -310,7 +310,7 @@ Returns all the products belonging to the category.
             {
                  "id": 2,
                  "user_id": 2,
-                 "preview_image": "URL,
+                 "preview_image": "url",
                  "title": "Big Letter Necklace by CaitlynMinimalist",
                  "price": 22.05,
                  "original_price": 31.50,
@@ -354,7 +354,7 @@ Returns all the products belonging to the same vendor
             {
                  "id": 2,
                  "user_id": 2,
-                 "preview_image": "URL,
+                 "preview_image": "url",
                  "title": "Big Letter Necklace by CaitlynMinimalist",
                  "price": 22.05,
                  "original_price": 31.50,
@@ -391,7 +391,7 @@ Returns the details of a product specified by its id.
     {
         "id": 2,
         "user_id": 2,
-        "preview_image": "URL,
+        "preview_image": "url",
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
@@ -406,7 +406,7 @@ Returns the details of a product specified by its id.
         "Images": [
             {
                 "id": 1,
-                "URL": 'URL',
+                "URL": "url",
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36"
             }
@@ -455,7 +455,7 @@ Creates and returns a new product.
 
     ```json
     {
-        "preview_image": "URL,
+        "preview_image": "url",
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
@@ -477,7 +477,7 @@ Creates and returns a new product.
     {
         "id": 2,
         "user_id": 2,
-        "preview_image": "URL,
+        "preview_image": "url",
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
@@ -492,7 +492,7 @@ Creates and returns a new product.
         "Images": [
             {
                 "id": 1,
-                "URL": 'URL',
+                "URL": "url",
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36"
             }
@@ -551,7 +551,7 @@ Updates and returns an existing product.
 
     ```json
     {
-        "preview_image": "URL,
+        "preview_image": "url",
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
@@ -573,7 +573,7 @@ Updates and returns an existing product.
     {
         "id": 2,
         "user_id": 2,
-        "preview_image": "URL,
+        "preview_image": "url",
         "title": "Big Letter Necklace by CaitlynMinimalist",
         "price": 22.05,
         "original_price": 31.50,
@@ -588,7 +588,7 @@ Updates and returns an existing product.
         "Images": [
             {
                 "id": 1,
-                "URL": 'URL',
+                "URL": "url",
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36"
             }
@@ -640,7 +640,7 @@ Updates and returns an existing product.
 
     ```json
     {
-        "message": "Post couldn't be found",
+        "message": "Product couldn't be found",
         "statusCode": 404
     }
     ```
