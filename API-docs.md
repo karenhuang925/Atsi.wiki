@@ -514,19 +514,19 @@ Creates and returns a new product.
   - Body:
 
     ```json
-{
-    "message": "Validation Error",
-    "statusCode": 400,
-    "errors": {
-       "preview_image": "Image is required",
-       "title": "title is required",
-       "price": "price is required",
-       "Inventory": "Inventory is required",
-       "desc": "Description is required",
-       "shipping_fee": "Shipping fee is required",
-       "delivery_days": "Delivery-days is required",
+    {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+           "preview_image": "Image is required",
+           "title": "title is required",
+           "price": "price is required",
+           "Inventory": "Inventory is required",
+           "desc": "Description is required",
+           "shipping_fee": "Shipping fee is required",
+           "delivery_days": "Delivery-days is required",
+        }
     }
-}
     ```
 
 ### Edit a Product
