@@ -682,7 +682,7 @@ Deletes an existing product.
 
 <a name="Feature2"/>
 
-## FEATURE 1: SHOPPING CART FEATURE
+## FEATURE 2: SHOPPING CART FEATURE
 
 ### Get details of the session shopping cart
 
