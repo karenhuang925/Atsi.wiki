@@ -2,6 +2,7 @@ Product Listings
 * Get all products
 * Get all products in a specific category
 * Get all products from a specific vendor
+* Get product details 
 * Create a product
 * Edit a product
 * Delete a product
