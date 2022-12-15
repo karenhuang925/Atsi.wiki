@@ -707,7 +707,7 @@ Returns all the products in the current shopping cart
             "id": 1
             "session_id": 1
             "Products": [
-                        {
+                  {
                         "preview_image": "url",
                         "title": "Big Letter Nectlace by CaitlynMinimalist",
                         "price": 22.05,
@@ -720,8 +720,8 @@ Returns all the products in the current shopping cart
                              "shop_name": "Caitlyn Minimalist",
                              "preview_image": "url",
                         }
-                  }
-             ]
+                 }
+            ]
     }
     ```
 
@@ -771,30 +771,24 @@ Creates and returns a new shopping cart session.
 }
     ```
 
-### Edit a Product
+### Edit a cart 
 
-Updates and returns an existing product.
+Updates and returns an existing cart session.
 
 - Require Authentication: true
-- Require proper authorization: Product must belong to the current user
+- Require proper authorization: Cart session must belong to the current user
 - Request
 
   - Method: PUT
-  - URL: /api/products/:productId
+  - URL: /api/carts
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-        "preview_image": "url",
-        "title": "Big Letter Necklace by CaitlynMinimalist",
-        "price": 22.05,
-        "original_price": 31.50,
-        "Inventory": 20,
-        "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
-        "shipping_fee": 0,
-        "delivery_days": 5,
+           "product_id": 1,
+           "quantity" : 2
     }
     ```
 
@@ -806,40 +800,25 @@ Updates and returns an existing product.
   - Body:
 
     ```json
-    {
-        "id": 2,
-        "user_id": 2,
-        "preview_image": "url",
-        "title": "Big Letter Necklace by CaitlynMinimalist",
-        "price": 22.05,
-        "original_price": 31.50,
-        "Inventory": 20,
-        "sold_num": 0,
-        "desc": "Matte Gold Chunky Knot Earrings | Stylish Earrings | Dainty Minimalist Earrings | Elegant Gold Earrings",
-        "shipping_fee": 0,
-        "delivery_days": 5,
-        "created_at": "2021-11-19 20:39:36",
-        "updated_at": "2021-11-19 20:39:36",
-        "Images": [
-            {
-                "id": 1,
-                "URL": "url",
-                "created_at": "2021-11-19 20:39:36",
-                "updated_at": "2021-11-19 20:39:36"
-            }
-        ],
-        "Category": {
-            "id": 1,
-            "name": 2,
-            "preview_image": "image"
-        }
-        "Vendor": {
-            "id": 2,
-            "shop_name": "CaitlynMinimalist",
-            "first_name": "John",
-            "last_name": "Smith",
-            "preview_image": "url"
-        }
+        {
+            "id": 1
+            "session_id": 1
+            "Products": [
+                  {
+                        "preview_image": "url",
+                        "title": "Big Letter Nectlace by CaitlynMinimalist",
+                        "price": 22.05,
+                        "original_price": 31.50,
+                        "sold_num": 2,
+                        "delivery_days": 2
+                        "quantity": 2,
+                        "Vendor": {
+                             "id": 2,
+                             "shop_name": "Caitlyn Minimalist",
+                             "preview_image": "url",
+                        }
+                 }
+            ]
     }
     ```
 
@@ -856,18 +835,13 @@ Updates and returns an existing product.
         "statusCode": 400,
         "errors": 
         {
-           "preview_image": "Image is required",
-           "title": "title is required",
-           "price": "price is required",
-           "Inventory": "Inventory is required",
-           "desc": "Description is required",
-           "shipping_fee": "Shipping fee is required",
-           "delivery_days": "Delivery-days is required",
+           "product_id": "Product id is required",
+           "quantity": "Quantity is required",
         }
     }
     ```
 
-- Error response: Couldn't find a prodcut with the specified id
+- Error response: Couldn't find a cart session
 
   - Status Code: 404
   - Headers:
@@ -876,21 +850,21 @@ Updates and returns an existing product.
 
     ```json
     {
-        "message": "Product couldn't be found",
+        "message": "Cart session couldn't be found",
         "statusCode": 404
     }
     ```
 
-### Delete a Product
+### Delete a Cart session
 
-Deletes an existing product.
+Deletes a cart session.
 
 - Require Authentication: true
-- Require proper authorization: Product must belong to the current user
+- Require proper authorization: cart session must belong to the current user
 - Request
 
   - Method: DELETE
-  - URL: /api/products/:productId
+  - URL: /api/carts
   - Body: none
 
 - Successful Response
@@ -907,7 +881,7 @@ Deletes an existing product.
     }
     ```
 
-- Error response: Couldn't find a Product with the specified id
+- Error response: Couldn't find a cart session with the specified id
 
   - Status Code: 404
   - Headers:
@@ -916,7 +890,7 @@ Deletes an existing product.
 
     ```json
     {
-        "message": "Product couldn't be found",
+        "message": "Cart session couldn't be found",
         "statusCode": 404
     }
     ```
