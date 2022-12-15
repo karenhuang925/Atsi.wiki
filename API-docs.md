@@ -345,9 +345,8 @@ Returns all the products belonging to the same vendor
   - Headers:
     - Content-Type: application/json
   - Body:
-
-    ```json
-   {
+     ```json
+      {
         "Products": [
             {
                  "id": 2,
@@ -361,10 +360,10 @@ Returns all the products belonging to the same vendor
                  "delivery_days": 5,
                  "created_at": "2021-11-19 20:39:36",
                  "updated_at": "2021-11-19 20:39:36",
-            },
-        ]
-    }
-    ```
+            }
+         ]
+      }
+     ```
 
 ### Get details of a Product from an Id
 
