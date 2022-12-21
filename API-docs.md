@@ -706,7 +706,7 @@ Returns all the products in the current shopping cart
     {
             "id": 1
             "session_id": 1
-            "Products": [
+            "Items": [
                   {
                         "preview_image": "url",
                         "title": "Big Letter Nectlace by CaitlynMinimalist",
@@ -748,9 +748,7 @@ Creates and returns a new shopping cart session.
 
     ```json
     {
-        "id": 2,
         "customer_id": 2,
-        "amount": 0
     }
     ```
 
@@ -762,13 +760,13 @@ Creates and returns a new shopping cart session.
   - Body:
 
     ```json
-{
-    "message": "Cart session already exists",
-    "statusCode": 403,
-    "errors": {
-        "customer_id": "This customer's cart session already exists"
+    {
+        "message": "Cart session already exists",
+        "statusCode": 403,
+        "errors": {
+            "customer_id": "This customer's cart session already exists"
+        }
     }
-}
     ```
 
 ### Edit a cart 
@@ -803,7 +801,7 @@ Updates and returns an existing cart session.
         {
             "id": 1
             "session_id": 1
-            "Products": [
+            "Items": [
                   {
                         "preview_image": "url",
                         "title": "Big Letter Nectlace by CaitlynMinimalist",
